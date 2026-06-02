@@ -1,0 +1,205 @@
+{
+  "run_timestamp": "2026-06-02T16:38:59.572478",
+  "clean_file": "/app/data/processed/clean_ai_ml_data_jobs.csv",
+  "check_1_api_response": {
+    "Arbeitnow": {
+      "url": "https://www.arbeitnow.com/api/job-board-api",
+      "status": "PASS",
+      "record_count": 100
+    },
+    "RemoteOK": {
+      "url": "https://remoteok.com/api",
+      "status": "PASS",
+      "record_count": 95
+    },
+    "Himalayas": {
+      "url": "https://himalayas.app/jobs/api/search?q=data&sort=recent&page=1",
+      "status": "PASS",
+      "record_count": 18
+    },
+    "RemoteJobs.org": {
+      "url": "https://remotejobs.org/api/v1/jobs?category=data-science&limit=5",
+      "status": "PASS",
+      "record_count": 5
+    }
+  },
+  "check_2_source_counts": {
+    "Arbeitnow": 1039,
+    "RemoteOK": 94,
+    "Himalayas": 734,
+    "RemoteJobs.org": 20,
+    "TOTAL_RAW": 1887,
+    "MERGED_RAW": 1887
+  },
+  "check_3_schema": {
+    "mandatory_total": 25,
+    "present": [
+      "source",
+      "job_id",
+      "title",
+      "company_name",
+      "location_raw",
+      "remote_status",
+      "job_type",
+      "category_raw",
+      "tags_raw",
+      "description",
+      "publication_date",
+      "job_url",
+      "salary_text_raw",
+      "salary_min_raw",
+      "salary_max_raw",
+      "currency_raw",
+      "salary_min_usd",
+      "salary_max_usd",
+      "salary_mid_usd",
+      "experience_years_min",
+      "experience_years_max",
+      "experience_bracket",
+      "extracted_skills",
+      "job_category_clean",
+      "scrape_date"
+    ],
+    "missing": [],
+    "extra_columns": [
+      "job_type_clean",
+      "title_length",
+      "description_length",
+      "company_name_length",
+      "num_skills",
+      "salary_available"
+    ],
+    "pass": true
+  },
+  "check_4_duplicates": {
+    "clean_rows": 1852,
+    "url_duplicates": "0",
+    "fallback_duplicates": "90",
+    "pass": "True"
+  },
+  "check_5_filter": {
+    "before_filter": 1887,
+    "after_filter": 1852,
+    "removed": 35,
+    "retention_pct": 98.1,
+    "pass": true
+  },
+  "check_6_missing_values": {
+    "title": {
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    "company_name": {
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    "job_url": {
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    "description": {
+      "missing": 3,
+      "missing_pct": 0.16
+    },
+    "publication_date": {
+      "missing": 112,
+      "missing_pct": 6.05
+    },
+    "salary_min_raw": {
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    "salary_max_raw": {
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    "salary_min_usd": {
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    "salary_max_usd": {
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    "salary_mid_usd": {
+      "missing": 0,
+      "missing_pct": 0.0
+    }
+  },
+  "check_7_dates": {
+    "total": 1852,
+    "null_original": 112,
+    "invalid": 0,
+    "valid": 1740,
+    "future_dates": 0,
+    "ancient_dates": 0,
+    "pass": "True"
+  },
+  "check_8_remote_status": {
+    "distribution": {
+      "0": 1726,
+      "1": 126
+    },
+    "null_count": 0,
+    "invalid_values": {
+      "0": 1726,
+      "1": 126
+    },
+    "pass": false
+  },
+  "check_9_salary": {
+    "salary_min_raw_zeros": 1445,
+    "salary_max_raw_zeros": 1445,
+    "salary_min_usd_zeros": 1852,
+    "salary_max_usd_zeros": 1852,
+    "salary_mid_usd_zeros": 1852,
+    "usd_from_missing_raw": 0,
+    "pass": false
+  },
+  "check_10_currency": {
+    "detected": {
+      "Not Specified": 1118,
+      "USD": 681,
+      "CAD": 18,
+      "EUR": 15,
+      "PHP": 8,
+      "PLN": 6,
+      "GBP": 5,
+      "ZAR": 1
+    },
+    "fx_rates": {
+      "EUR/USD": 1.1656,
+      "GBP/USD": 1.3469,
+      "PKR/USD": 0.00358
+    },
+    "fx_date": "2026-06-02",
+    "fx_source": "Frankfurter API (https://frankfurter.dev/)",
+    "api_reachable": true
+  },
+  "check_11_experience": {
+    "distribution": {
+      "0.0": 1852
+    },
+    "null_count": 0,
+    "invalid_values": {
+      "0.0": 1852
+    },
+    "entry_level_count": 0,
+    "pass": false
+  },
+  "check_12_output_files": {
+    "clean_ai_ml_data_jobs.csv": {
+      "exists": true,
+      "approx_rows": 2746,
+      "size_bytes": 8652049,
+      "pass": true
+    },
+    "metrics_summary.csv": {
+      "exists": true,
+      "approx_rows": 1,
+      "size_bytes": 564,
+      "pass": true
+    },
+    "all_pass": true
+  }
+}

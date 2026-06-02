@@ -1,0 +1,167 @@
+2026-06-02 16:38:59  INFO      
+2026-06-02 16:38:59  INFO      +----------------------------------------------------------------------+
+2026-06-02 16:38:59  INFO      |         DATA QUALITY VALIDATION                            |
+2026-06-02 16:38:59  INFO      |         2026-06-02 16:38:59                                 |
+2026-06-02 16:38:59  INFO      +----------------------------------------------------------------------+
+2026-06-02 16:38:59  INFO        Loaded clean_ai_ml_data_jobs.csv  ->  1,852 rows x 31 cols
+2026-06-02 16:38:59  INFO      
+2026-06-02 16:38:59  INFO      ======================================================================
+2026-06-02 16:38:59  INFO        CHECK: 1 - API Response Check
+2026-06-02 16:38:59  INFO      ======================================================================
+2026-06-02 16:39:01  INFO        [PASS                ]  Arbeitnow  ->  HTTP 200, ~100 records
+2026-06-02 16:39:02  INFO        [PASS                ]  RemoteOK  ->  HTTP 200, ~95 records
+2026-06-02 16:39:03  INFO        [PASS                ]  Himalayas  ->  HTTP 200, ~18 records
+2026-06-02 16:39:04  INFO        [PASS                ]  RemoteJobs.org  ->  HTTP 200, ~5 records
+2026-06-02 16:39:04  INFO      
+2026-06-02 16:39:04  INFO      ======================================================================
+2026-06-02 16:39:04  INFO        CHECK: 2 - Source Count Check (raw files before merging)
+2026-06-02 16:39:04  INFO      ======================================================================
+2026-06-02 16:39:04  INFO        Loaded Arbeitnow  ->  1,039 rows x 10 cols
+2026-06-02 16:39:04  INFO        Arbeitnow              1,039 rows   [OK]
+2026-06-02 16:39:04  INFO        Loaded RemoteOK  ->  94 rows x 16 cols
+2026-06-02 16:39:04  INFO        RemoteOK                  94 rows   [OK]
+2026-06-02 16:39:04  INFO        Loaded Himalayas  ->  734 rows x 19 cols
+2026-06-02 16:39:04  INFO        Himalayas                734 rows   [OK]
+2026-06-02 16:39:04  INFO        Loaded RemoteJobs.org  ->  20 rows x 15 cols
+2026-06-02 16:39:04  INFO        RemoteJobs.org            20 rows   [OK]
+2026-06-02 16:39:04  INFO        TOTAL                  1,887 rows
+2026-06-02 16:39:05  INFO        Loaded merged_raw_jobs.csv  ->  1,887 rows x 25 cols
+2026-06-02 16:39:05  INFO        merged_raw_jobs        1,887 rows
+2026-06-02 16:39:05  INFO      
+2026-06-02 16:39:05  INFO      ======================================================================
+2026-06-02 16:39:05  INFO        CHECK: 3 - Schema Check (mandatory columns)
+2026-06-02 16:39:05  INFO      ======================================================================
+2026-06-02 16:39:05  INFO        Mandatory columns present : 25 / 25
+2026-06-02 16:39:05  INFO        [PASS]  All mandatory columns present.
+2026-06-02 16:39:05  INFO        Extra columns (not penalised): ['job_type_clean', 'title_length', 'description_length', 'company_name_length', 'num_skills', 'salary_available']
+2026-06-02 16:39:05  INFO      
+2026-06-02 16:39:05  INFO      ======================================================================
+2026-06-02 16:39:05  INFO        CHECK: 4 - Duplicate Check
+2026-06-02 16:39:05  INFO      ======================================================================
+2026-06-02 16:39:05  INFO        Clean file rows              : 1,852
+2026-06-02 16:39:05  INFO        Rows with non-null job_url   : 1,852
+2026-06-02 16:39:05  INFO        Duplicates by job_url        : 0
+2026-06-02 16:39:05  INFO        Duplicates by ['title', 'company_name', 'source']: 90
+2026-06-02 16:39:05  INFO        Loaded merged_raw_jobs  ->  1,887 rows x 25 cols
+2026-06-02 16:39:05  INFO        Merged raw rows              : 1,887
+2026-06-02 16:39:05  INFO        Duplicates in merged raw     : 35
+2026-06-02 16:39:05  INFO        Removed by KNIME dedup       : 35
+2026-06-02 16:39:05  INFO        [PASS]
+2026-06-02 16:39:05  INFO      
+2026-06-02 16:39:05  INFO      ======================================================================
+2026-06-02 16:39:05  INFO        CHECK: 5 - Relevance Filter Check (AI/ML/Data filtering)
+2026-06-02 16:39:05  INFO      ======================================================================
+2026-06-02 16:39:06  INFO        Loaded merged_raw_jobs  ->  1,887 rows x 25 cols
+2026-06-02 16:39:06  INFO        Loaded clean_ai_ml_data_jobs  ->  1,852 rows x 31 cols
+2026-06-02 16:39:06  INFO        Rows before filtering (merged raw)  : 1,887
+2026-06-02 16:39:06  INFO        Rows after  filtering (clean)        : 1,852
+2026-06-02 16:39:06  INFO        Rows removed                         : 35
+2026-06-02 16:39:06  INFO        Retention rate                       : 98.1%
+2026-06-02 16:39:06  INFO        [PASS]
+2026-06-02 16:39:06  INFO      
+2026-06-02 16:39:06  INFO      ======================================================================
+2026-06-02 16:39:06  INFO        CHECK: 6 - Missing Value Check
+2026-06-02 16:39:06  INFO      ======================================================================
+2026-06-02 16:39:06  INFO        Column                      Missing    %Missing  Status
+2026-06-02 16:39:06  INFO        -------------------------  --------  ----------  ------
+2026-06-02 16:39:06  INFO        title                             0        0.0%  OK
+2026-06-02 16:39:06  INFO        company_name                      0        0.0%  OK
+2026-06-02 16:39:06  INFO        job_url                           0        0.0%  OK
+2026-06-02 16:39:06  INFO        description                       3        0.2%  OK
+2026-06-02 16:39:06  INFO        publication_date                112        6.0%  OK
+2026-06-02 16:39:06  INFO        salary_min_raw                    0        0.0%  OK
+2026-06-02 16:39:06  INFO        salary_max_raw                    0        0.0%  OK
+2026-06-02 16:39:06  INFO        salary_min_usd                    0        0.0%  OK
+2026-06-02 16:39:06  INFO        salary_max_usd                    0        0.0%  OK
+2026-06-02 16:39:06  INFO        salary_mid_usd                    0        0.0%  OK
+2026-06-02 16:39:06  INFO      
+2026-06-02 16:39:06  INFO      ======================================================================
+2026-06-02 16:39:06  INFO        CHECK: 7 - Date Check (publication_date)
+2026-06-02 16:39:06  INFO      ======================================================================
+2026-06-02 16:39:06  INFO        Total rows              : 1,852
+2026-06-02 16:39:06  INFO        Already null            : 112
+2026-06-02 16:39:06  INFO        Unparseable (became NaT): 0
+2026-06-02 16:39:06  INFO        Valid parsed dates      : 1,740
+2026-06-02 16:39:06  INFO        Future dates (anomaly)  : 0
+2026-06-02 16:39:06  INFO        Pre-2010 dates (anomaly): 0
+2026-06-02 16:39:06  INFO        [PASS]  All non-null dates parsed successfully.
+2026-06-02 16:39:06  INFO      
+2026-06-02 16:39:06  INFO      ======================================================================
+2026-06-02 16:39:06  INFO        CHECK: 8 - Remote Status Check
+2026-06-02 16:39:06  INFO      ======================================================================
+2026-06-02 16:39:06  INFO        Distribution:
+2026-06-02 16:39:06  INFO          On-site     :      0  (0.0%)
+2026-06-02 16:39:06  INFO          Remote      :      0  (0.0%)
+2026-06-02 16:39:06  INFO          Unknown     :      0  (0.0%)
+2026-06-02 16:39:06  INFO          Hybrid      :      0  (0.0%)
+2026-06-02 16:39:06  WARNING     Invalid values: {0: 1726, 1: 126}
+2026-06-02 16:39:06  INFO      
+2026-06-02 16:39:06  INFO      ======================================================================
+2026-06-02 16:39:06  INFO        CHECK: 9 - Salary Check (zeros -> null, USD integrity)
+2026-06-02 16:39:06  INFO      ======================================================================
+2026-06-02 16:39:06  WARNING     salary_min_raw      : 1,445 zero values - should be null!
+2026-06-02 16:39:06  WARNING     salary_max_raw      : 1,445 zero values - should be null!
+2026-06-02 16:39:06  WARNING     salary_min_usd      : 1,852 zero values - should be null!
+2026-06-02 16:39:06  WARNING     salary_max_usd      : 1,852 zero values - should be null!
+2026-06-02 16:39:06  WARNING     salary_mid_usd      : 1,852 zero values - should be null!
+2026-06-02 16:39:06  INFO        USD integrity check  [PASS] - no USD value calculated from missing raw salary.
+2026-06-02 16:39:06  INFO      
+2026-06-02 16:39:06  INFO      ======================================================================
+2026-06-02 16:39:06  INFO        CHECK: 10 - Currency Conversion Check
+2026-06-02 16:39:06  INFO      ======================================================================
+2026-06-02 16:39:06  INFO        Currencies detected in dataset:
+2026-06-02 16:39:06  INFO          Not Specified: 1,118 rows
+2026-06-02 16:39:07  INFO          USD     : 681 rows
+2026-06-02 16:39:07  INFO          CAD     : 18 rows
+2026-06-02 16:39:07  INFO          EUR     : 15 rows
+2026-06-02 16:39:07  INFO          PHP     : 8 rows
+2026-06-02 16:39:07  INFO          PLN     : 6 rows
+2026-06-02 16:39:07  INFO          GBP     : 5 rows
+2026-06-02 16:39:07  INFO          ZAR     : 1 rows
+2026-06-02 16:39:07  INFO        Probing Frankfurter API for exchange rates …
+2026-06-02 16:39:08  INFO          EUR/USD = 1.1656  (date: 2026-06-02)  [OK]
+2026-06-02 16:39:08  INFO          GBP/USD = 1.3469  (date: 2026-06-02)  [OK]
+2026-06-02 16:39:09  INFO          PKR/USD = 0.00358  (date: 2026-06-02)  [OK]
+2026-06-02 16:39:09  INFO        [PASS]  Exchange-rate source: Frankfurter API, date: 2026-06-02
+2026-06-02 16:39:09  INFO      
+2026-06-02 16:39:09  INFO      ======================================================================
+2026-06-02 16:39:09  INFO        CHECK: 11 - Experience Bracket Check
+2026-06-02 16:39:09  INFO      ======================================================================
+2026-06-02 16:39:09  INFO        Distribution:
+2026-06-02 16:39:09  INFO          0-1            :      0  (0.0%)
+2026-06-02 16:39:09  INFO          1-3            :      0  (0.0%)
+2026-06-02 16:39:09  INFO          3-5            :      0  (0.0%)
+2026-06-02 16:39:09  INFO          5-8            :      0  (0.0%)
+2026-06-02 16:39:09  INFO          8+             :      0  (0.0%)
+2026-06-02 16:39:09  INFO          Not mentioned  :      0  (0.0%)
+2026-06-02 16:39:09  WARNING     Invalid brackets : {0.0: 1852}
+2026-06-02 16:39:09  INFO        * Jobs for 0-1 year candidates: 0  (0.0%)
+2026-06-02 16:39:09  INFO      
+2026-06-02 16:39:09  INFO      ======================================================================
+2026-06-02 16:39:09  INFO        CHECK: 12 - Output File Check
+2026-06-02 16:39:09  INFO      ======================================================================
+2026-06-02 16:39:10  INFO        clean_ai_ml_data_jobs.csv            exists=Yes  rows~=2,746  size=8,652,049B  [PASS]
+2026-06-02 16:39:10  INFO        metrics_summary.csv                  exists=Yes  rows~=1  size=564B  [PASS]
+2026-06-02 16:39:10  INFO      
+2026-06-02 16:39:10  INFO      ======================================================================
+2026-06-02 16:39:10  INFO        VALIDATION SUMMARY
+2026-06-02 16:39:10  INFO      ======================================================================
+2026-06-02 16:39:10  INFO        Check                                       Result
+2026-06-02 16:39:10  INFO        ----------------------------------------  --------
+2026-06-02 16:39:10  INFO        1  API Response Check                         INFO
+2026-06-02 16:39:10  INFO        2  Source Count Check                         INFO
+2026-06-02 16:39:10  INFO        3  Schema Check                               PASS
+2026-06-02 16:39:10  INFO        4  Duplicate Check                            PASS
+2026-06-02 16:39:10  INFO        5  Relevance Filter Check                     PASS
+2026-06-02 16:39:10  INFO        6  Missing Value Check                         N/A
+2026-06-02 16:39:10  INFO        7  Date Check                                 PASS
+2026-06-02 16:39:10  INFO        8  Remote Status Check                        INFO
+2026-06-02 16:39:10  INFO        9  Salary Check                               INFO
+2026-06-02 16:39:10  INFO        10 Currency Conversion Check                  INFO
+2026-06-02 16:39:10  INFO        11 Experience Bracket Check                   INFO
+2026-06-02 16:39:10  INFO        12 Output File Check                          PASS
+2026-06-02 16:39:10  INFO      ======================================================================
+2026-06-02 16:39:10  INFO        ALL CHECKS PASSED
+2026-06-02 16:39:10  INFO      ======================================================================
+2026-06-02 16:39:10  INFO      
+  Quality report written -> /app/data/processed/quality_report.json

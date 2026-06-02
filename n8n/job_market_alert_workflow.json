@@ -1,0 +1,119 @@
+{
+  "name": "job_market_alert_workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "knime-completed",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -304,
+        -32
+      ],
+      "id": "1f86b84b-5870-4a80-9822-fbdf7e5a8117",
+      "name": "Webhook",
+      "webhookId": "76a08766-dc59-4685-86a9-0b7142085b38"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Read metrics from webhook input data\nconst input = $input.all();\nconst body = input[0]?.json?.body || input[0]?.json || {};\n\n// Build pipeline summary\nconst summary = {\n  pipeline_status: body.pipeline_status || \"Success\",\n  total_jobs: body.total_jobs || 0,\n  remote_jobs: body.remote_jobs || 0,\n  onsite_jobs: body.onsite_jobs || 0,\n  jobs_with_salary: body.jobs_with_salary || 0,\n  avg_salary_usd: body.avg_salary_usd || 0,\n  exp_0_1: body.exp_0_1 || 0,\n  category_data_engineering: body.category_data_engineering || 0,\n  category_ai_ml: body.category_ai_ml || 0,\n  pipeline_run_date: body.pipeline_run_date || new Date().toISOString(),\n  message: `Pipeline Complete! ${body.total_jobs || 0} AI/ML/Data jobs processed successfully.`\n};\n\nreturn [{ json: summary }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -96,
+        -32
+      ],
+      "id": "0a4262ba-b160-46ce-971e-8558e1e76297",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        320,
+        -32
+      ],
+      "id": "4005cfdb-dd16-42e9-b991-d2130d34f7bf",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "sendTo": "adilk11329@gmail.com",
+        "subject": "Job Market Pipeline - Completed Successfully",
+        "message": "=<h2>🚀 Job Market Pipeline Report</h2> <p><b>Status:</b> {{ $json.pipeline_status }}</p> <hr> <h3>📊 Summary</h3> <p><b>Total AI/ML/Data Jobs:</b> {{ $json.total_jobs }}</p> <p><b>Remote Jobs:</b> {{ $json.remote_jobs }}</p> <p><b>On-site Jobs:</b> {{ $json.onsite_jobs }}</p> <p><b>0-1 Year Jobs:</b> {{ $json.exp_0_1 }}</p> <p><b>Average Salary USD:</b> ${{ $json.avg_salary_usd }}</p> <hr> <h3>📁 Jobs by Source</h3> <p><b>Arbeitnow:</b> {{ $json.jobs_arbeitnow }}</p> <p><b>RemoteOK:</b> {{ $json.jobs_remoteok }}</p> <p><b>Himalayas:</b> {{ $json.jobs_himalayas }}</p> <p><b>RemoteJobs.org:</b> {{ $json.jobs_remotejobs_org }}</p> <hr> <p><i>Pipeline run: {{ $json.pipeline_run_date }}</i></p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        112,
+        -32
+      ],
+      "id": "853d9090-cb00-41de-9129-9ca0d50d8004",
+      "name": "Send a message",
+      "webhookId": "2ad4bb8f-d7ff-4611-9761-7bc9a1c80e38",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "H37zfaExl65ZkTqL",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "43c7cc5e-c242-41f1-a2ea-fd8c20c60ccd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a6f7cb228ddd1f3c928de847379065c9140b56f560bed85dd2084903e28e4a56"
+  },
+  "id": "o0bWoZUTurTWE727",
+  "tags": []
+}
